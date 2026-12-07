@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamer — Discover Your Next World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <nav class="navbar">
+    <a class="brand" href="#"><span class="brand-mark">G</span><span>GAMER</span></a>
+    <div class="nav-links">
+      <a class="active" href="#home">Home</a>
+      <a href="#library">Library</a>
+      <a href="#news">News</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Search"><span>⌕</span></button>
+      <button class="avatar" aria-label="Open profile">S</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> Now trending</div>
+        <h1>ENTER THE<br><em>GAME</em></h1>
+        <p>Discover worlds, conquer leaderboards, and find your next obsession.</p>
+        <div class="hero-buttons">
+          <button class="primary-button" id="exploreButton">Explore games <b>→</b></button>
+          <button class="ghost-button" id="trailerButton"><i>▶</i> Watch trailer</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Featured game artwork">
+        <div class="planet"></div>
+        <div class="character"><div class="visor"></div><div class="character-body"></div></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+      </div>
+      <div class="hero-stats">
+        <div><strong>240+</strong><span>Games</span></div>
+        <div><strong>18M</strong><span>Players</span></div>
+        <div><strong>92</strong><span>Countries</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="library">
+      <div class="section-heading">
+        <div><span class="kicker">THE COLLECTION</span><h2>Popular games</h2></div>
+        <button class="text-button">View all <span>→</span></button>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="section split-section" id="news">
+      <article class="news-feature">
+        <div class="news-art"><span class="news-badge">FEATURED</span></div>
+        <div class="news-copy">
+          <span class="kicker">COMMUNITY</span>
+          <h3>The future of competitive gaming is here</h3>
+          <p>Meet the teams, creators, and players reshaping the arena.</p>
+          <button class="text-button">Read story <span>→</span></button>
+        </div>
+      </article>
+
+      <div class="leaderboard" id="leaderboard">
+        <div class="leader-heading"><div><span class="kicker">THIS WEEK</span><h3>Top players</h3></div><span class="live"><i></i> LIVE</span></div>
+        <div class="players" id="players"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="search-panel" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games">
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
