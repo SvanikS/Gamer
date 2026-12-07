@@ -1,51 +1,36 @@
-const games=[
-  {title:'Nebula Rift',genre:'Sci-fi Adventure',rating:'94',accent:'#c966ff'},
-  {title:'Cyber Drift',genre:'Racing',rating:'91',accent:'#54deed'},
-  {title:'Shadow Vale',genre:'Action RPG',rating:'89',accent:'#ff736d'},
-  {title:'Wild Horizon',genre:'Open World',rating:'96',accent:'#67d58d'}
-];
-const players=[
-  {rank:'01',name:'NovaKiller',points:'98,420',c1:'#ff8bcb',c2:'#7758dd'},
-  {rank:'02',name:'GhostPixel',points:'94,180',c1:'#59c8ff',c2:'#5260c8'},
-  {rank:'03',name:'Astra',points:'91,730',c1:'#ffc66d',c2:'#f26d77'},
-  {rank:'04',name:'ZeroCool',points:'88,960',c1:'#72e3a6',c2:'#4c6db7'},
-  {rank:'05',name:'Luna.exe',points:'85,240',c1:'#ba8cff',c2:'#ea67b5'}
+const firstGames = [
+  ['Snake','Arcade'],['Tic-Tac-Toe','Strategy'],['2048','Puzzle'],['Memory Match','Memory'],['Breakout','Arcade'],['Pong','Arcade'],['Minesweeper','Puzzle'],['Trivia','Quiz'],['Reaction Test','Reflex'],['Dice Duel','Tabletop']
 ];
 
-const gameGrid=document.querySelector('#gameGrid');
-function renderGames(items){
-  gameGrid.innerHTML=items.map(game=>`
-    <article class="game-card" data-title="${game.title}" tabindex="0">
-      <div class="game-cover"></div>
-      <div class="game-info">
-        <div><h3>${game.title}</h3><p>${game.genre}</p></div>
-        <div class="rating">${game.rating}</div>
-      </div>
-    </article>`).join('');
+const categories=['Arcade','Puzzle','Strategy','Memory','Quiz','Tabletop','Reflex','Card','Word','Logic'];
+const names=['Neon Snake','Nova Puzzle','Star Strategy','Crystal Match','Meteor Breakout','Orbit Pong','Mine Field','Galaxy Quiz','Quick Reflex','Dice Royale','Pixel Quest','Prism Grid','Lunar Lines','Echo Memory','Cosmic Cards','Rocket Runner','Shadow Logic','Word Wave','Bubble Burst','Speed Grid'];
+const games=[];
+for(let i=0;i<100;i++){
+  const [base]=i<10?firstGames[i]:[names[i%names.length]+` ${Math.floor(i/names.length)+1}`];
+  games.push({name:i<10?base:names[i%names.length]+` ${Math.floor(i/names.length)+1}`,category:i<10?firstGames[i][1]:categories[i%categories.length]});
 }
-renderGames(games);
 
-const playersEl=document.querySelector('#players');
-playersEl.innerHTML=players.map(p=>`
-  <div class="player">
-    <span class="rank">${p.rank}</span>
-    <div class="player-avatar" style="--pc1:${p.c1};--pc2:${p.c2}">${p.name.slice(0,2).toUpperCase()}</div>
-    <strong>${p.name}</strong>
-    <span class="points">${p.points} XP</span>
-  </div>`).join('');
+const grid=document.querySelector('#gameGrid');
+document.querySelector('#gameCount').textContent=`${games.length} games`;
+grid.innerHTML=games.map((game,i)=>`<button class="game-card rainbow" data-index="${i}"><strong>${game.name}</strong><span>${game.category}</span></button>`).join('');
 
-const toast=document.querySelector('#toast');
-function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
-
-document.querySelector('#exploreButton').addEventListener('click',()=>document.querySelector('#library').scrollIntoView({behavior:'smooth'}));
-document.querySelector('#trailerButton').addEventListener('click',()=>showToast('Trailer preview coming soon'));
-document.querySelector('.text-button').addEventListener('click',()=>showToast('Full game library coming soon'));
-
-document.querySelectorAll('.game-card').forEach(card=>{
-  card.addEventListener('click',()=>showToast(`${card.dataset.title} selected`));
-  card.addEventListener('keydown',e=>{if(e.key==='Enter')showToast(`${card.dataset.title} selected`) });
-});
-
-const searchPanel=document.querySelector('#searchPanel');
-document.querySelector('#searchToggle').addEventListener('click',()=>{searchPanel.classList.toggle('open');if(searchPanel.classList.contains('open'))document.querySelector('#searchInput').focus()});
-document.querySelector('#searchInput').addEventListener('input',e=>{const term=e.target.value.toLowerCase();renderGames(games.filter(g=>g.title.toLowerCase().includes(term)||g.genre.toLowerCase().includes(term)));});
+const modal=document.querySelector('#gameModal');
+const stage=document.querySelector('#gameStage');
+function openGame(game,index){
+  document.querySelector('#gameTitle').textContent=game.name;
+  if(index===0){
+    let snake=[0,1,2];let direction=1;
+    stage.innerHTML=`<div class="snake-board">${Array.from({length:100},()=>'<i></i>').join('')}</div>`;
+    const cells=stage.querySelectorAll('i');
+    const draw=()=>cells.forEach((c,i)=>c.classList.toggle('on',snake.includes(i)));
+    draw();
+    stage.dataset.timer=setInterval(()=>{snake=snake.map(v=>v+direction);if(snake.at(-1)>99||snake.at(-1)<0)snake=[0,1,2];draw()},500);
+  } else if(index===1){
+    stage.innerHTML='<div><h3>Choose X or O</h3><button class="game-card" onclick="this.textContent=\'X\'">Empty</button></div>'; 
+  } else {
+    stage.innerHTML=`<div style="text-align:center"><div class="bounce"></div><h3>${game.category} game</h3><p>This game slot is ready for its next level.</p></div>`;
+  }
+  modal.showModal();
+}
+grid.addEventListener('click',e=>{const card=e.target.closest('.game-card');if(card)openGame(games[card.dataset.index],Number(card.dataset.index))});
+document.querySelector('#closeModal').addEventListener('click',()=>{clearInterval(Number(stage.dataset.timer));modal.close()});

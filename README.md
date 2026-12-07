@@ -1,13 +1,9 @@
-# Gamer
+# Gamer Arcade
 
-A responsive, rainbow-inspired gaming website landing page built with HTML, CSS, and JavaScript.
+A 100-game arcade directory built for GitHub Pages.
 
-## Run locally
-
-Open `index.html` directly in a browser, or serve the folder:
+Open `index.html`, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
 ```
-
-Then visit `http://localhost:8000`.
